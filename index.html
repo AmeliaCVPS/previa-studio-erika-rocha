@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio de Pilates Érika Rocha · Pilates em Taboão da Serra</title>
+<meta name="description" content="Pilates com fisioterapeuta especialista em geriatria em Taboão da Serra. 15 anos aliviando dores e devolvendo força. Agende sua aula pelo WhatsApp.">
+<meta name="theme-color" content="#141210">
+<meta property="og:title" content="Studio de Pilates Érika Rocha">
+<meta property="og:description" content="Da dor à força: pilates com fisioterapeuta em Taboão da Serra. Nota 5,0 no Google.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M50 14A26 26 0 1 0 50 50' fill='none' stroke='%23ee7a22' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='20' r='4' fill='%232a5fc4'/%3E%3Cpath d='M30 26c-2 8-3 15 0 23M30 31c6-4 10-6 14-8' fill='none' stroke='%232a5fc4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&family=Sacramento&display=swap">
+<link rel="preload" as="image" href="img/studio.webp">
+<style>
+/* Identidade tirada do Instagram @studiodepilateserikarocha:
+   logo = arco laranja + figura azul + "Érika Rocha" em serifa laranja; studio novo = madeira, piso preto, luz quente
+   e o letreiro neon "Transformando Vidas". Bio: "alívio da DOR ⬆ FORÇA" -> conceito do site: a coluna se alinha. */
+:root{
+  --carvao:#141210;--carvao2:#1e1a17;--carvao3:#2a2520;
+  --osso:#f6f0e7;--osso2:#ece3d5;--papel:#fffaf3;
+  --laranja:#ee7a22;--laranja-cl:#ffb56b;--madeira:#c88a4a;--azul:#2a5fc4;--azul-cl:#6f9bf0;
+  --txt:#f4ede3;--mut:#b9ad9f;--mut2:#6d6257;
+  --serif:'Marcellus',Georgia,serif;--neon:'Sacramento',cursive;--sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:max(20px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carvao);color:var(--txt);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;text-wrap:balance;letter-spacing:-.005em}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--laranja)}
+.neon{font-family:var(--neon);font-weight:400;color:#fff4e2;text-shadow:0 0 6px rgba(255,214,160,.9),0 0 18px rgba(238,122,34,.75),0 0 42px rgba(238,122,34,.45)}
+:focus-visible{outline:2px solid var(--laranja-cl);outline-offset:3px}
+
+/* faixa de prévia */
+.previa{position:relative;z-index:60;background:var(--laranja);color:var(--carvao);text-align:center;font-size:.78rem;font-weight:600;padding:7px 14px;letter-spacing:.02em}
+
+/* abertura: o letreiro neon se escreve */
+.abertura{position:fixed;inset:0;z-index:100;background:var(--carvao);display:grid;place-items:center;pointer-events:none}
+.abertura svg{width:min(86vw,720px);height:auto;overflow:visible}
+.abertura text{font-family:var(--neon);font-size:120px;fill:transparent;stroke:#ffe7c6;stroke-width:1.2}
+html:not(.anim) .abertura{display:none}
+
+/* topo */
+.topo{position:fixed;top:calc(44px + env(safe-area-inset-top,0px));left:0;right:0;z-index:50;transition:top .45s var(--ease)}
+.topo.solto{top:calc(12px + env(safe-area-inset-top,0px))}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.marca{display:flex;align-items:center;padding:8px 18px 8px 10px;border-radius:99px;background:rgba(246,240,231,.94);box-shadow:0 10px 30px -18px rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.marca svg{height:38px;width:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:99px;font-weight:700;font-size:.95rem;position:relative;overflow:hidden;transition:transform .25s var(--ease),background .3s,color .3s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.btn-laranja{background:var(--laranja);color:#1a0f06;box-shadow:0 14px 34px -14px rgba(238,122,34,.8)}
+.btn-laranja::after{content:"";position:absolute;inset:-40% auto -40% -60%;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:brilho 4.2s ease-in-out infinite}
+@keyframes brilho{0%,64%{left:-60%}100%{left:130%}}
+.btn-linha{border:1px solid rgba(244,237,227,.35);color:var(--txt)}
+.btn-linha:hover{background:rgba(244,237,227,.08)}
+.topo .btn{padding:11px 18px;font-size:.85rem}
+@media(max-width:560px){.topo .btn span{display:none}.topo .btn{padding:12px}.marca svg{height:32px}.marca{padding:7px 14px 7px 8px}}
+
+/* herói */
+.heroi{position:relative;min-height:100svh;padding:150px 0 80px;display:grid;align-items:center;overflow:hidden;isolation:isolate}
+.heroi::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(40% 45% at 78% 35%,rgba(238,122,34,.22),transparent 70%),radial-gradient(45% 50% at 10% 90%,rgba(42,95,196,.18),transparent 70%),var(--carvao)}
+.heroi-grade{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center}
+.heroi h1{font-size:clamp(2.9rem,7.6vw,6.6rem);line-height:.98;margin:20px 0 0}
+.heroi h1 .seta{display:inline-block;color:var(--laranja);font-family:var(--sans);font-weight:300;transform:translateY(-.06em)}
+.heroi h1 .forca{color:var(--laranja-cl)}
+.linha{display:block;overflow:hidden;padding-bottom:.08em}
+.linha>span{display:inline-block}
+.heroi .sub{color:var(--mut);font-size:clamp(1.02rem,1.9vw,1.2rem);max-width:46ch;margin:24px 0 32px}
+.heroi .sub b{color:var(--txt);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.foto-heroi{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5.2;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,231,198,.08)}
+.foto-heroi img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.foto-heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,18,16,.75))}
+.selo-google{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(20,18,16,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,231,198,.14)}
+.selo-google strong{font-family:var(--serif);font-size:1.9rem;line-height:1;font-weight:400}
+.selo-google .estrelas{color:#ffc04d;letter-spacing:2px;font-size:.85rem}
+.selo-google small{display:block;color:var(--mut);font-size:.74rem}
+.numeros{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:clamp(18px,4vw,46px);margin-top:44px;padding-top:26px;border-top:1px solid rgba(244,237,227,.12)}
+.numeros b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1;color:var(--txt);font-variant-numeric:tabular-nums}
+.numeros>div>span{font-size:.8rem;color:var(--mut)}
+@media(max-width:880px){.heroi-grade{grid-template-columns:1fr}.foto-heroi{aspect-ratio:4/4.4;max-width:520px}.heroi{padding-top:130px}}
+@media(max-width:420px){.numeros{grid-template-columns:repeat(3,1fr);gap:12px}}
+
+/* faixa que acelera com a rolagem */
+.faixa{background:var(--laranja);color:#1a0f06;overflow:hidden;padding:16px 0;transform:rotate(-1.4deg) scale(1.02);margin:-10px 0}
+.faixa-trilho{display:flex;width:max-content;will-change:transform}
+.faixa-trilho span{font-family:var(--serif);font-size:clamp(1.05rem,2.3vw,1.45rem);white-space:nowrap;padding-right:30px}
+.faixa-trilho span::after{content:"●";margin-left:30px;font-size:.45em;vertical-align:middle;color:var(--azul)}
+
+/* ---------- conceito: a coluna se alinha (da dor à força) ---------- */
+.jornada{background:var(--osso);color:var(--carvao);position:relative}
+.jornada-intro{padding:120px 0 30px}
+.jornada-intro h2{font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.04;max-width:16ch;margin-top:14px}
+.jornada-intro h2 em{font-style:normal;color:var(--laranja)}
+.jornada-intro p{color:var(--mut2);max-width:54ch;font-size:1.05rem;margin:18px 0 0}
+.trilho{height:320vh;position:relative}
+.palco{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,60px);padding:calc(70px + env(safe-area-inset-top,0px)) var(--gut) 30px;max-width:1200px;margin:0 auto}
+.corpo{position:relative;height:min(72svh,560px);display:flex;flex-direction:column;align-items:center;gap:18px}
+.corpo svg{flex:1;min-height:0;height:100%;width:auto;aspect-ratio:170/392;max-width:100%;overflow:visible}
+.corpo .chao{stroke:rgba(20,18,16,.18);stroke-width:2}
+.corpo .massa{fill:none;stroke:#e2d2bc;stroke-linecap:round;stroke-linejoin:round}
+.corpo .cabeca{fill:#e2d2bc}
+.corpo .vertebra{fill:var(--laranja)}
+.corpo .linha-coluna{fill:none;stroke:var(--laranja);stroke-width:3;stroke-linecap:round;opacity:.4}
+.corpo .sombra{fill:rgba(20,18,16,.08)}
+.medidor{width:100%;max-width:340px;display:flex;align-items:center;gap:12px;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mut2)}
+.medidor .barra{flex:1;height:4px;border-radius:9px;background:rgba(20,18,16,.12);overflow:hidden}
+.medidor .barra i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--azul),var(--laranja));transform-origin:left;transform:scaleX(var(--p,0))}
+.etapas{position:relative;min-height:330px}
+.etapa{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.etapa .n{font-family:var(--serif);font-size:clamp(3.6rem,8vw,6rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--laranja)}
+.etapa h3{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.08}
+.etapa p{margin:0;color:var(--mut2);max-width:44ch;font-size:1.02rem}
+.etapa .chip{align-self:flex-start;border:1px solid rgba(20,18,16,.18);border-radius:99px;padding:6px 14px;font-size:.8rem;color:var(--carvao)}
+.etapa+.etapa{opacity:0}
+@media(max-width:820px){
+  .palco{grid-template-columns:1fr;grid-template-rows:42% 58%;padding-top:calc(76px + env(safe-area-inset-top,0px));gap:6px}
+  .corpo{height:100%}
+  .etapas{min-height:0;height:100%}
+  .etapa{justify-content:flex-start;padding-top:14px;gap:10px}
+  .etapa p{font-size:.95rem}
+}
+
+/* ---------- Érika ---------- */
+.erika{background:var(--osso);color:var(--carvao);padding:60px 0 130px}
+.erika-grade{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,80px);align-items:center}
+.retrato{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--osso2)}
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.erika h2{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.04;margin:14px 0 20px}
+.erika p{color:var(--mut2);margin:0 0 16px;max-width:56ch}
+.creds{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.creds li{background:var(--papel);border:1px solid rgba(200,138,74,.25);border-radius:16px;padding:14px 16px;font-size:.92rem;line-height:1.35}
+.creds li b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem;color:var(--carvao)}
+.frase{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.3;border-left:3px solid var(--laranja);padding-left:18px;margin:0;color:var(--carvao)}
+.frase small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--mut2);margin-top:8px;letter-spacing:.04em}
+@media(max-width:880px){.erika-grade{grid-template-columns:1fr}.retrato{max-width:460px}}
+@media(max-width:420px){.creds{grid-template-columns:1fr}}
+
+/* ---------- para quem ---------- */
+.paraquem{background:var(--carvao);padding:clamp(90px,12vw,140px) 0}
+.paraquem h2{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.05;max-width:17ch;margin:14px 0 44px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cartao{position:relative;border-radius:22px;padding:28px 24px;background:var(--carvao2);border:1px solid rgba(255,231,198,.09);overflow:hidden;transition:transform .5s var(--ease),border-color .4s}
+.cartao::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(238,122,34,.2),transparent 70%);opacity:0;transition:opacity .35s;pointer-events:none}
+.cartao:hover::before{opacity:1}
+.cartao:hover{transform:translateY(-6px);border-color:rgba(238,122,34,.35)}
+.cartao .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(238,122,34,.12);color:var(--laranja-cl);margin-bottom:20px}
+.cartao .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cartao h3{font-size:1.35rem;margin-bottom:10px}
+.cartao p{margin:0;color:var(--mut);font-size:.93rem}
+@media(max-width:1000px){.grade{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grade{grid-template-columns:1fr}}
+
+/* ---------- o studio ---------- */
+.studio{background:var(--carvao);padding:0 0 clamp(90px,12vw,140px)}
+.studio-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:36px}
+.studio h2{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.05;margin-top:14px}
+.valores{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--mut);max-width:30ch}
+.janela{display:inline-block;height:1.35em;overflow:hidden;vertical-align:bottom;position:relative;min-width:9.5ch}
+.janela span{position:absolute;left:0;top:0;font-family:var(--serif);font-size:1.15em;line-height:1.2;color:var(--laranja-cl);white-space:nowrap}
+.mosaico{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:260px 260px;gap:14px}
+.mosaico figure{margin:0;position:relative;border-radius:20px;overflow:hidden;background:var(--carvao2)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.mosaico figure:hover img{transform:scale(1.05)}
+.mosaico figcaption{position:absolute;left:12px;bottom:12px;font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff4e2;background:rgba(20,18,16,.6);padding:6px 11px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mosaico .alta{grid-row:span 2}
+.mosaico .letreiro{display:grid;place-items:center;background:radial-gradient(70% 70% at 50% 50%,rgba(238,122,34,.16),transparent 70%),#0e0c0b}
+.mosaico .letreiro span{font-size:clamp(2.2rem,4.4vw,3.4rem);line-height:1.05;text-align:center;padding:10px}
+@media(max-width:820px){.mosaico .letreiro span{font-size:clamp(1.45rem,6.4vw,2.2rem)}.mosaico{grid-template-columns:1fr 1fr;grid-template-rows:auto}.mosaico figure{aspect-ratio:3/4}.mosaico .alta{grid-row:auto;grid-column:span 2;aspect-ratio:4/4.6}.mosaico .larga{grid-column:span 2;aspect-ratio:16/10}}
+
+/* ---------- avaliações ---------- */
+.avaliacoes{background:var(--osso);color:var(--carvao);padding:clamp(90px,12vw,140px) 0;overflow:hidden}
+.aval-grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.nota-grande{font-family:var(--serif);font-size:clamp(5rem,14vw,10rem);line-height:.85;color:var(--carvao)}
+.nota-grande small{font-size:.3em;color:var(--mut2)}
+.avaliacoes .estrelas{color:#f2a20c;font-size:1.4rem;letter-spacing:4px;margin:14px 0 6px}
+.avaliacoes .fonte{color:var(--mut2);font-size:.95rem;margin:0 0 26px}
+.pilha{position:relative;height:300px}
+.depo{position:absolute;inset:0;border-radius:24px;padding:clamp(24px,4vw,38px);background:var(--papel);border:1px solid rgba(200,138,74,.25);box-shadow:0 30px 60px -40px rgba(20,18,16,.5);display:flex;flex-direction:column;justify-content:space-between;transition:transform .8s var(--ease),opacity .8s var(--ease)}
+.depo p{margin:0;font-family:var(--serif);font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.4;color:var(--carvao)}
+.depo footer{display:flex;align-items:center;gap:12px;font-size:.88rem;color:var(--mut2);background:none;padding:0}
+.depo footer i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--azul)}
+.depo footer b{color:var(--carvao)}
+@media(max-width:880px){.aval-grade{grid-template-columns:1fr}.pilha{height:290px}}
+
+/* ---------- onde fica ---------- */
+.onde{background:var(--osso);color:var(--carvao);padding:0 0 clamp(90px,12vw,130px)}
+.onde-grade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bloco{border-radius:24px;padding:clamp(26px,4vw,38px);background:var(--papel);border:1px solid rgba(200,138,74,.22)}
+.bloco h3{font-size:1.7rem;margin:12px 0 12px}
+.bloco p{color:var(--mut2);margin:0 0 20px}
+.bloco.escuro{background:var(--carvao);color:var(--txt);border:0}
+.horarios{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px}
+.horarios li{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(244,237,227,.18);padding-bottom:8px;font-size:.95rem}
+.horarios li span:last-child{color:var(--laranja-cl);font-variant-numeric:tabular-nums}
+.horarios li.fechado span:last-child{color:var(--mut)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:99px;border:1px solid rgba(200,138,74,.45);font-weight:600;font-size:.88rem;transition:background .3s}
+.links a:hover{background:rgba(238,122,34,.1)}
+.links svg{width:18px;height:18px;fill:currentColor}
+.bloco.escuro .links a{border-color:rgba(244,237,227,.3)}
+@media(max-width:800px){.onde-grade{grid-template-columns:1fr}}
+
+/* ---------- final ---------- */
+.final{position:relative;padding:clamp(110px,14vw,160px) 0;text-align:center;overflow:hidden;background:radial-gradient(55% 60% at 50% 100%,rgba(238,122,34,.28),transparent 70%),var(--carvao)}
+.final .neon{font-size:clamp(3rem,9vw,6.4rem);line-height:1;display:block;margin-bottom:22px}
+.final h2{font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.1;max-width:20ch;margin:0 auto 18px}
+.final p{color:var(--mut);max-width:46ch;margin:0 auto 34px}
+.credito{background:var(--carvao2);border-top:1px solid rgba(238,122,34,.2);padding:44px 0;text-align:center}
+.credito p{margin:0 auto 18px;max-width:520px;color:var(--mut);font-size:.95rem}
+.credito strong{font-family:var(--serif);font-weight:400;font-size:1.1rem;color:var(--laranja-cl)}
+.credito a{display:inline-block;padding:11px 24px;border-radius:99px;border:1px solid var(--laranja);color:var(--laranja-cl);font-size:.85rem;letter-spacing:.04em;transition:background .3s,color .3s}
+.credito a:hover{background:var(--laranja);color:var(--carvao)}
+footer.rodape{background:#0d0b0a;color:var(--mut);font-size:.82rem;padding:26px 0 calc(26px + env(safe-area-inset-bottom,0px))}
+footer.rodape .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer.rodape a{color:var(--laranja-cl)}
+
+.zap{position:fixed;z-index:55;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--laranja);box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .35s var(--ease),opacity .3s}
+.zap svg{width:28px;height:28px;fill:#1a0f06}
+.zap.oculto{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}
+.faisca{position:fixed;z-index:200;width:6px;height:6px;border-radius:50%;background:var(--laranja-cl);pointer-events:none}
+
+.anim .heroi .eyebrow,.anim .heroi .sub,.anim .heroi .acoes,.anim .heroi .numeros,.anim .foto-heroi,.anim [data-entra]{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.trilho{height:auto}.palco{position:relative;height:auto;grid-template-rows:auto}.etapas{min-height:0}.etapa{position:relative}.etapa+.etapa{opacity:1;margin-top:30px}.corpo{height:420px}}
+</style>
+</head>
+<body>
+
+<div class="previa">Prévia feita para o Studio de Pilates Érika Rocha · sem compromisso</div>
+
+<!-- abertura: o letreiro neon do studio ("Transformando Vidas") se escreve -->
+<div class="abertura" aria-hidden="true">
+  <svg viewBox="0 0 900 220"><text id="neon-abre" x="450" y="150" text-anchor="middle">Transformando Vidas</text></svg>
+</div>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="Studio de Pilates Érika Rocha, início">
+      <!-- logo redesenhado a partir do Instagram; na versão final entra o arquivo original -->
+      <svg viewBox="0 0 250 64" role="img" aria-label="Studio de Pilates Érika Rocha">
+        <path d="M51 13A26 26 0 1 0 51 51" fill="none" stroke="#ee7a22" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="31" cy="19" r="3.6" fill="#2a5fc4"/>
+        <path d="M31 25c-2.6 8-3.4 15-.6 23M31 30c5.6-3.4 9.6-5.4 14-7.2M28.6 47l-6.4 5" fill="none" stroke="#2a5fc4" stroke-width="3.6" stroke-linecap="round"/>
+        <text x="68" y="23" font-family="Manrope, sans-serif" font-weight="700" font-size="9.6" letter-spacing="3" fill="#2a5fc4">STUDIO DE PILATES</text>
+        <text x="66" y="51" font-family="Marcellus, Georgia, serif" font-size="27" fill="#ee7a22">Érika Rocha</text>
+      </svg>
+    </a>
+    <a class="btn btn-laranja" data-zap href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg><span>Agendar aula</span></a>
+  </div>
+</header>
+
+<main>
+<section class="heroi">
+  <div class="wrap heroi-grade">
+    <div>
+      <span class="eyebrow">Pilates em Taboão da Serra</span>
+      <h1 id="titulo"><span class="linha"><span>Da dor</span></span><span class="linha"><span><span class="seta">↑</span> à <span class="forca">força.</span></span></span></h1>
+      <p class="sub">Pilates com <b>fisioterapeuta especialista em geriatria</b>, com atenção individual ao seu corpo. Há 15 anos aliviando dores e devolvendo movimento.</p>
+      <div class="acoes">
+        <a class="btn btn-laranja" data-zap="Olá, Érika! Vi o site e quero agendar uma aula experimental de pilates." href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Agendar aula experimental</a>
+        <a class="btn btn-linha" href="#jornada">Como funciona</a>
+      </div>
+      <div class="numeros">
+        <div><b>+<span data-conta="1000">1.000</span></b><span>vidas transformadas</span></div>
+        <div><b><span data-conta="15">15</span> anos</b><span>de pilates</span></div>
+        <div><b><span data-conta="174">174</span></b><span>avaliações 5 estrelas</span></div>
+      </div>
+    </div>
+    <figure class="foto-heroi" style="margin:0">
+      <img src="img/studio.webp" alt="Érika Rocha no studio, entre os aparelhos de pilates e o letreiro Transformando Vidas" width="528" height="725">
+      <div class="selo-google"><strong>5,0</strong><div><div class="estrelas">★★★★★</div><small>174 avaliações no Google</small></div></div>
+    </figure>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa">
+  <span>Pilates no reformer</span><span>Alívio da dor</span><span>Fortalecimento</span><span>Geriatria</span><span>Pós-lesão</span><span>Postura</span><span>Mobilidade</span><span>Respiração</span>
+  <span>Pilates no reformer</span><span>Alívio da dor</span><span>Fortalecimento</span><span>Geriatria</span><span>Pós-lesão</span><span>Postura</span><span>Mobilidade</span><span>Respiração</span>
+</div></div>
+
+<!-- conceito: a coluna se alinha enquanto a pessoa rola -->
+<section class="jornada" id="jornada">
+  <div class="wrap jornada-intro">
+    <span class="eyebrow" data-entra>Como funciona</span>
+    <h2 data-entra data-palavras>Role a página e veja <em>a coluna se alinhar.</em></h2>
+    <p data-entra>É isso que acontece aula após aula: a dor diminui, a força volta e o corpo reencontra o próprio eixo.</p>
+  </div>
+  <div class="trilho" id="trilho">
+    <div class="palco">
+      <div class="corpo" aria-hidden="true">
+        <svg viewBox="50 24 170 392" id="figura">
+          <ellipse class="sombra" cx="132" cy="406" rx="70" ry="7"/>
+          <line class="chao" x1="30" y1="406" x2="230" y2="406"/>
+          <path class="massa" id="perna" stroke-width="30" d=""/>
+          <path class="massa" id="tronco" stroke-width="58" d=""/>
+          <path class="massa" id="braco" stroke-width="18" d=""/>
+          <circle class="cabeca" id="cabeca" r="25"/>
+          <path class="linha-coluna" id="coluna" d=""/>
+          <g id="vertebras"></g>
+        </svg>
+        <div class="medidor"><span id="rotulo-dor">Dor</span><div class="barra"><i id="barra"></i></div><span>Força</span></div>
+      </div>
+      <div class="etapas">
+        <article class="etapa"><span class="n">01</span><h3>Avaliação com fisioterapeuta</h3><p>Antes do primeiro exercício, a Érika entende a sua dor, a sua história e os seus limites. Lombar, joelho, tornozelo, tendinite: cada aula parte de você.</p><span class="chip">Atendimento individualizado</span></article>
+        <article class="etapa"><span class="n">02</span><h3>Fortalecimento no reformer</h3><p>Em cada exercício existe um desafio para a musculatura: você controla, resiste, sustenta e fortalece. Sempre com correção de perto.</p><span class="chip">Aparelhos completos</span></article>
+        <article class="etapa"><span class="n">03</span><h3>Liberdade para viver</h3><p>Durante 2 anos, a Inês precisou de uma bengala. Hoje, ela viaja pelo mundo. Envelhecer é inevitável; perder força muscular, não.</p><span class="chip">Resultado de verdade</span></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="erika" id="erika">
+  <div class="wrap erika-grade">
+    <figure class="retrato" data-entra style="margin:0"><img src="img/retrato.webp" alt="Retrato de Érika Rocha, fisioterapeuta e professora de pilates" loading="lazy" width="606" height="772"></figure>
+    <div>
+      <span class="eyebrow" data-entra>Quem cuida de você</span>
+      <h2 data-entra data-palavras>Érika Rocha</h2>
+      <p data-entra>Fisioterapeuta há 15 anos e dona do studio há 13, a Érika transformou o pilates em ferramenta de saúde: menos dor, mais força e autonomia em qualquer idade. Tem aluna que está com ela há 12, 13 anos.</p>
+      <ul class="creds" data-entra data-escada>
+        <li><b>Fisioterapeuta</b>15 anos de profissão</li>
+        <li><b>Geriatria</b>especialista</li>
+        <li><b>Fisiologia do exercício</b>especialista</li>
+        <li><b>MBA em Pilates</b>formação completa</li>
+      </ul>
+      <blockquote class="frase" data-entra>“Comigo não tem disputa. Meu foco é ser referência, não concorrência.”<small>Érika Rocha</small></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="paraquem">
+  <div class="wrap">
+    <span class="eyebrow" data-entra>Para quem é</span>
+    <h2 data-entra data-palavras>Pilates para quem quer viver <em style="font-style:normal;color:var(--laranja-cl)">sem dor.</em></h2>
+    <div class="grade" data-entra data-escada>
+      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7h8M7 12h10M8 17h8"/></svg></div><h3>Dores na coluna</h3><p>Lombar, pescoço e postura: fortalecer a musculatura certa tira o peso das costas.</p></article>
+      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6l-3 6M12 14l3 6M9 11h6M17 9v12"/></svg></div><h3>Mais de 60</h3><p>Especialista em geriatria: equilíbrio, força e confiança para ter autonomia no dia a dia.</p></article>
+      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 14c3-1 5-4 8-4s5 3 8 4M7 18h10M12 4v6"/></svg></div><h3>Pós-lesão</h3><p>Tendinite, tornozelo, joelho: volte a se movimentar com segurança, acompanhada por fisioterapeuta.</p></article>
+      <article class="cartao"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21c-5-3-8-6.5-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 3.5C20 14.5 17 18 12 21z"/></svg></div><h3>Corpo e mente</h3><p>Respiração, foco e um tempo só seu. Por alguns minutos, você não precisa resolver nada.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap">
+    <div class="studio-topo">
+      <div><span class="eyebrow" data-entra>O studio</span><h2 data-entra data-palavras>Um espaço criado com intenção.</h2></div>
+      <p class="valores" data-entra>Cada detalhe pensado para trazer <span class="janela" aria-live="polite"><span>leveza</span><span>harmonia</span><span>aconchego</span><span>elegância</span><span>excelência</span></span></p>
+    </div>
+    <div class="mosaico" data-entra data-escada>
+      <figure class="alta"><img src="img/aula.webp" alt="Alunas fazendo pilates nos aparelhos de madeira do studio" loading="lazy"><figcaption>Aula no reformer</figcaption></figure>
+      <figure class="letreiro"><span class="neon">Transformando<br>Vidas</span></figure>
+      <figure><img src="img/janelas.webp" alt="Aluna no reformer ao lado dos janelões com plantas" loading="lazy"><figcaption>Luz natural</figcaption></figure>
+      <figure class="larga" style="grid-column:span 2"><img src="img/turma.webp" alt="Alunos do studio reunidos num encontro ao ar livre" loading="lazy" style="object-position:50% 40%"><figcaption>Bons momentos juntos</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="avaliacoes">
+  <div class="wrap aval-grade">
+    <div>
+      <span class="eyebrow" data-entra>Quem faz, recomenda</span>
+      <div class="nota-grande" data-entra>5,0<small> /5</small></div>
+      <div class="estrelas" data-entra>★★★★★</div>
+      <p class="fonte" data-entra>174 avaliações no Google. Os alunos falam de cuidado, atenção e resultado.</p>
+      <a class="btn btn-linha" data-entra style="color:var(--carvao);border-color:rgba(20,18,16,.25)" href="https://www.google.com/maps/search/?api=1&amp;query=Studio+de+Pilates+%C3%89rika+Rocha+Tabo%C3%A3o+da+Serra" target="_blank" rel="noopener">Ver no Google</a>
+    </div>
+    <div class="pilha" id="pilha" data-entra>
+      <figure class="depo" style="margin:0"><p>“Entrei com dores no tornozelo, lombar e tendinite, além das crises de ansiedade. Agora estou bem melhor, muito graças à professora.”</p><footer><i>M</i><span><b>Mirella</b> · aluna</span></footer></figure>
+      <figure class="depo" style="margin:0"><p>“Sou aluna há 5 anos e não troco as aulas da Érika por nenhuma outra professora.”</p><footer><i>A</i><span><b>Aluna há 5 anos</b> · Google</span></footer></figure>
+      <figure class="depo" style="margin:0"><p>“O estúdio é super equipado e o valor ótimo comparado a outras opções na região!”</p><footer><i>A</i><span><b>Aluna</b> · Google</span></footer></figure>
+      <figure class="depo" style="margin:0"><p>“Adoro o lugar, o ambiente e o clima da aula.”</p><footer><i>A</i><span><b>Aluna</b> · Google</span></footer></figure>
+    </div>
+  </div>
+</section>
+
+<section class="onde" id="onde">
+  <div class="wrap onde-grade">
+    <div class="bloco" data-entra><span class="eyebrow">Onde fica</span><h3>Praça Miguel Ortega, 322 · Sala 4</h3><p>Parque Assunção, Taboão da Serra – SP, 06754-160.</p>
+      <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Studio+de+Pilates+%C3%89rika+Rocha+Pra%C3%A7a+Miguel+Ortega+322+Tabo%C3%A3o+da+Serra" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Como chegar</a>
+        <a href="https://www.instagram.com/studiodepilateserikarocha/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17 6a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 17 6zM16.6 2H7.4A5.4 5.4 0 0 0 2 7.4v9.2A5.4 5.4 0 0 0 7.4 22h9.2a5.4 5.4 0 0 0 5.4-5.4V7.4A5.4 5.4 0 0 0 16.6 2zm3.6 14.6a3.6 3.6 0 0 1-3.6 3.6H7.4a3.6 3.6 0 0 1-3.6-3.6V7.4a3.6 3.6 0 0 1 3.6-3.6h9.2a3.6 3.6 0 0 1 3.6 3.6z"/></svg>Instagram</a></div></div>
+    <div class="bloco escuro" data-entra><span class="eyebrow">Horários</span><h3>Aulas a partir das 7h</h3>
+      <ul class="horarios"><li><span>Segunda</span><span>07h – 21h</span></li><li><span>Terça</span><span>07h – 20h</span></li><li><span>Quarta</span><span>07h – 21h</span></li><li><span>Quinta</span><span>07h – 19h</span></li><li><span>Sexta</span><span>07h – 11h</span></li><li class="fechado"><span>Sábado e domingo</span><span>fechado</span></li></ul>
+      <div class="links"><a data-zap href="#"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>(11) 98206-4358</a></div></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="neon" data-entra>Transformando Vidas</span>
+    <h2 data-entra data-palavras>A sua transformação começa com uma aula.</h2>
+    <p data-entra>Conte o que você sente e o que quer conquistar. A Érika responde pelo WhatsApp e marca o melhor horário para você.</p>
+    <a class="btn btn-laranja" data-entra data-zap="Olá, Érika! Vi o site e quero agendar uma aula experimental de pilates." href="#" id="cta-final"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Agendar aula experimental</a>
+  </div>
+</section>
+</main>
+
+<section class="credito" aria-label="Criador do site"><div class="wrap">
+<p>Site criado por <strong>Marcos</strong>.<br>Gostou? Também faço sites que trazem clientes para studios, clínicas e outros negócios.</p>
+<a href="https://ameliacvps.github.io/marcos-sites/" target="_blank" rel="noopener">Ver meu portfólio →</a>
+</div></section>
+<footer class="rodape"><div class="wrap"><span>© 2026 Studio de Pilates Érika Rocha · Taboão da Serra</span><span>Feito por <a href="https://ameliacvps.github.io/marcos-sites/" target="_blank" rel="noopener">Marcos · sites</a></span></div></footer>
+<a class="zap oculto" data-zap href="#" aria-label="Agendar pelo WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9 0-1.4.7-2 1-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const reduzido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CELULAR=matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
+setTimeout(()=>{if(!window.ScrollTrigger)document.documentElement.classList.remove('anim')},2500);
+
+// WhatsApp do studio (destaque "contato" do Instagram e ficha do Google)
+const ZAP='5511982064358';
+document.querySelectorAll('[data-zap]').forEach(a=>{const m=a.dataset.zap||'Olá, Érika! Vi o site do studio e quero saber mais sobre as aulas de pilates.';a.href=`https://wa.me/${ZAP}?text=${encodeURIComponent(m)}`;a.target='_blank';a.rel='noopener'});
+
+// palavras dos títulos entram uma a uma
+document.querySelectorAll('[data-palavras]').forEach(h=>{const q=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.append(p);return}const o=document.createElement('span');o.style.cssText='display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em';const i=document.createElement('span');i.className='pl';i.style.display='inline-block';i.textContent=p;o.append(i);f.append(o)});c.replaceWith(f)}else if(c.nodeType===1)q(c)})};q(h)});
+
+// ---------- figura: a coluna vai de curvada (dor) a alinhada (força) ----------
+const fig=(function(){
+  const NS='http://www.w3.org/2000/svg',g=document.getElementById('vertebras'),N=9,vs=[];
+  for(let k=0;k<N;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('class','vertebra');c.setAttribute('r',k<2?5:6.2-k*.25);g.append(c);vs.push(c)}
+  const L=(a,b,t)=>a+(b-a)*t;
+  const q=(p0,p1,p2,t)=>[(1-t)*(1-t)*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)*(1-t)*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
+  const el=id=>document.getElementById(id);
+  function desenha(p){ // p: 0 = curvada (dor), 1 = alinhada (força); figura de perfil olhando para a direita
+    const e=p*p*(3-2*p);
+    const quadril=[L(128,130,e),L(244,238,e)];
+    const ctrl=[L(108,127,e),L(162,168,e)];
+    const ombro=[L(160,132,e),L(124,98,e)];
+    const cab=[L(190,136,e),L(126,58,e)];
+    el('cabeca').setAttribute('cx',cab[0]);el('cabeca').setAttribute('cy',cab[1]);
+    el('coluna').setAttribute('d',`M${quadril} Q${ctrl} ${ombro}`);
+    el('tronco').setAttribute('d',`M${quadril} Q${ctrl} ${ombro}`);
+    el('perna').setAttribute('d',`M${quadril} L${L(122,128,e)},${L(320,322,e)} L${L(128,130,e)},396`);
+    el('braco').setAttribute('d',`M${ombro[0]+4},${ombro[1]+10} Q${L(184,142,e)},${L(176,170,e)} ${L(184,140,e)},${L(226,232,e)}`);
+    vs.forEach((c,k)=>{const [x,y]=q(quadril,ctrl,ombro,k/(N-1));c.setAttribute('cx',x);c.setAttribute('cy',y)});
+    document.getElementById('barra').style.setProperty('--p',e.toFixed(3));
+  }
+  desenha(reduzido?1:0);return desenha;
+})();
+
+// palavra girando: leveza, harmonia... (Rotating Text)
+(function(){const ps=[...document.querySelectorAll('.janela span')];let i=0;ps.forEach((p,k)=>{p.style.transform=k?'translateY(110%)':'none'});if(reduzido)return;
+  setInterval(()=>{const a=ps[i],b=ps[(i+1)%ps.length];i=(i+1)%ps.length;
+    if(window.gsap){gsap.to(a,{yPercent:-110,duration:.6,ease:'power3.inOut'});gsap.fromTo(b,{yPercent:110,y:0},{yPercent:0,duration:.6,ease:'power3.inOut'})}
+    else{a.style.transform='translateY(-110%)';b.style.transform='none'}},2300)})();
+
+// depoimentos empilhados que se revezam (Card Stack)
+(function(){const cs=[...document.querySelectorAll('.depo')];let topo=0;
+  const arruma=()=>cs.forEach((c,k)=>{const d=(k-topo+cs.length)%cs.length;c.style.zIndex=cs.length-d;c.style.transform=`translateY(${d*14}px) scale(${1-d*.045})`;c.style.opacity=d>2?0:1-d*.22});
+  arruma();if(reduzido)return;let t=setInterval(()=>{topo=(topo+1)%cs.length;arruma()},4200);
+  document.getElementById('pilha').addEventListener('click',()=>{clearInterval(t);topo=(topo+1)%cs.length;arruma();t=setInterval(()=>{topo=(topo+1)%cs.length;arruma()},4200)})})();
+
+// faíscas laranja no clique (Click Spark)
+addEventListener('click',e=>{if(reduzido)return;for(let k=0;k<8;k++){const s=document.createElement('i');s.className='faisca';s.style.left=e.clientX-3+'px';s.style.top=e.clientY-3+'px';document.body.append(s);
+  const ang=k/8*6.283,d=24+(k%3)*8;s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(ang)*d}px,${Math.sin(ang)*d}px) scale(.2)`,opacity:0}],{duration:500,easing:'cubic-bezier(.22,1,.36,1)'}).onfinish=()=>s.remove()}});
+
+// luz que segue o mouse nos cartões (Spotlight Card) e botão magnético: só com mouse
+if(!CELULAR){document.querySelectorAll('.cartao').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+  if(!reduzido){const b=document.getElementById('cta-final');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.32}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')}}
+
+// topo e botão flutuante
+(function(){const topo=document.getElementById('topo'),zap=document.querySelector('.zap'),heroi=document.querySelector('.heroi');
+  addEventListener('scroll',()=>topo.classList.toggle('solto',scrollY>40),{passive:true});
+  new IntersectionObserver(([e])=>zap.classList.toggle('oculto',e.isIntersecting),{threshold:.2}).observe(heroi)})();
+
+if(window.gsap&&window.ScrollTrigger&&!reduzido){
+  gsap.registerPlugin(ScrollTrigger);
+  // abertura: o neon "Transformando Vidas" se escreve, acende e a cortina sobe
+  const neon=document.getElementById('neon-abre');
+  const abre=()=>{let comp=2600;try{comp=Math.ceil(neon.getComputedTextLength()*2.4)}catch(e){}
+    gsap.set(neon,{strokeDasharray:comp,strokeDashoffset:comp});
+    const ab=gsap.timeline();
+    ab.to(neon,{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'})
+      .to(neon,{fill:'#fff4e2',stroke:'rgba(255,231,198,0)',filter:'drop-shadow(0 0 10px rgba(238,122,34,.9)) drop-shadow(0 0 28px rgba(238,122,34,.6))',duration:.12})
+      .to(neon,{opacity:.55,duration:.06,yoyo:true,repeat:3})
+      .to('.abertura',{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'expo.inOut'},'+=.25')
+      .set('.abertura',{display:'none'})
+      .from('#titulo .linha>span',{yPercent:110,duration:1.1,stagger:.12,ease:'expo.out'},'-=.45')
+      .fromTo('.heroi .eyebrow',{autoAlpha:0,y:14},{autoAlpha:1,y:0,duration:.7},'-=.9')
+      .fromTo('.foto-heroi',{autoAlpha:0,clipPath:'inset(18% 10% 18% 10% round 26px)',scale:1.06},{autoAlpha:1,clipPath:'inset(0% 0% 0% 0% round 26px)',scale:1,duration:1.3,ease:'expo.out'},'-=1')
+      .fromTo('.heroi .sub',{autoAlpha:0,y:18},{autoAlpha:1,y:0,duration:.8,ease:'power3.out'},'-=1')
+      .fromTo('.heroi .acoes',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.8,ease:'power3.out'},'-=.6')
+      .fromTo('.heroi .numeros',{autoAlpha:0,y:20},{autoAlpha:1,y:0,duration:.8,ease:'power3.out'},'-=.6');};
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(abre);
+
+  // faixa: anda sozinha e acelera com a velocidade da rolagem
+  (function(){const f=document.getElementById('faixa');let x=0,vel=0,larg=f.scrollWidth/2;addEventListener('resize',()=>larg=f.scrollWidth/2);
+    ScrollTrigger.create({onUpdate:s=>{vel=gsap.utils.clamp(-8,8,s.getVelocity()/320)}});
+    gsap.ticker.add((t,dt)=>{x-=(0.6+Math.abs(vel))*dt*.06;vel*=.92;if(-x>larg)x+=larg;f.style.transform=`translate3d(${x}px,0,0)`})})();
+
+  // números contando (Count Up)
+  document.querySelectorAll('[data-conta]').forEach(n=>{const fim=+n.dataset.conta,o={v:0};n.textContent='0';gsap.to(o,{v:fim,duration:1.8,ease:'power2.out',delay:2.6,onUpdate:()=>n.textContent=Math.round(o.v).toLocaleString('pt-BR')})});
+
+  // entradas por seção (Animated Content)
+  document.querySelectorAll('[data-entra]').forEach(el=>{
+    if(el.hasAttribute('data-palavras')){gsap.set(el,{autoAlpha:1});gsap.from(el.querySelectorAll('.pl'),{yPercent:110,duration:1,stagger:.05,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 86%'}});return}
+    if(el.hasAttribute('data-escada')){gsap.set(el,{autoAlpha:1});gsap.from(el.children,{y:50,autoAlpha:0,duration:1,stagger:.1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 84%'}});return}
+    gsap.fromTo(el,{autoAlpha:0,y:28},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}})});
+
+  // JORNADA: a cena fica presa; a coluna se alinha e as 3 etapas se revezam com a rolagem
+  const etapas=[...document.querySelectorAll('.etapa')];let atual=0;
+  const mostra=k=>{if(k===atual)return;const de=etapas[atual],para=etapas[k],sobe=k>atual;atual=k;
+    gsap.to(de,{autoAlpha:0,y:sobe?-30:30,duration:.45,ease:'power2.in'});
+    gsap.fromTo(para,{autoAlpha:0,y:sobe?40:-40},{autoAlpha:1,y:0,duration:.7,ease:'expo.out',delay:.1})};
+  ScrollTrigger.create({trigger:'#trilho',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>{
+    fig(Math.min(1,s.progress*1.15));
+    mostra(s.progress<.36?0:s.progress<.7?1:2)}});
+}else{
+  document.documentElement.classList.remove('anim');
+}
+</script>
+</body>
+</html>
